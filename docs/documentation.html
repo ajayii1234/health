@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ebukamgor MedTech Ltd — Website Documentation</title>
+<style>
+  :root { --navy:#0B4F6C; --dark:#062A3A; --teal:#14B8A6; --amber:#B45309; --ink:#0F172A; --muted:#64748B; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  @page { size: A4; margin: 18mm 16mm; }
+  .cover { page-break-after: always; min-height: 260mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover h1 { font-size: 30pt; color: var(--dark); margin: 0 0 8mm 0; letter-spacing: -0.5px; }
+  .cover .sub { font-size: 14pt; color: var(--navy); margin: 0 0 18mm 0; font-weight: 500; }
+  .cover .band { height: 6px; background: linear-gradient(90deg, var(--dark), var(--teal)); margin: 0 0 18mm 0; border-radius: 3px; }
+  .cover table { border-collapse: collapse; width: 100%; }
+  .cover td { padding: 3mm 0; border-bottom: 1px solid #E2E8F0; font-size: 10.5pt; }
+  .cover td:first-child { color: var(--muted); width: 42mm; font-weight: 600; }
+  h2 { font-size: 15pt; color: var(--dark); margin: 14mm 0 4mm 0; padding-bottom: 2mm; border-bottom: 2px solid var(--navy); break-after: avoid; }
+  h3 { font-size: 12pt; color: var(--navy); margin: 8mm 0 3mm 0; break-after: avoid; }
+  h4 { font-size: 10.5pt; color: var(--ink); margin: 6mm 0 2mm 0; break-after: avoid; }
+  p { margin: 0 0 3mm 0; }
+  ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+  li { margin: 0 0 1.5mm 0; }
+  table.doc { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm 0; font-size: 9pt; }
+  table.doc th { background: var(--navy); color: #fff; text-align: left; padding: 2mm 2.5mm; font-weight: 600; }
+  table.doc td { padding: 1.8mm 2.5mm; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+  table.doc tr:nth-child(even) td { background: #F8FAFC; }
+  code { font-family: "Consolas","Courier New",monospace; font-size: 9pt; background: #F1F5F9; padding: 0.5mm 1.5mm; border-radius: 1mm; }
+  pre { background: #0F172A; color: #E2E8F0; padding: 4mm; border-radius: 2mm; font-size: 8.5pt; overflow-x: auto; margin: 3mm 0 5mm 0; }
+  pre code { background: none; color: inherit; padding: 0; }
+  .fig { margin: 5mm 0 7mm 0; text-align: center; }
+  .fig img { max-width: 100%; height: auto; border: 1px solid #E2E8F0; border-radius: 2mm; }
+  .fig cap, .fig figcaption { display: block; font-size: 9pt; color: var(--muted); margin-top: 2mm; font-style: italic; }
+  .callout { background: #F0FDF4; border-left: 3mm solid var(--teal); padding: 3mm 4mm; margin: 4mm 0; font-size: 10pt; }
+  .callout.warn { background: #FFFBEB; border-color: #B45309; }
+  .badge { display: inline-block; background: var(--navy); color: #fff; font-size: 8pt; padding: 0.5mm 2mm; border-radius: 1mm; margin-right: 1mm; }
+  .toc { page-break-after: always; }
+  .toc ul { list-style: none; padding-left: 0; }
+  .toc li { display: flex; justify-content: space-between; padding: 1.5mm 0; border-bottom: 1px dotted #CBD5E1; font-size: 10pt; }
+  .toc li span:last-child { color: var(--muted); }
+  .footer { position: fixed; bottom: 0; left: 0; right: 0; font-size: 8pt; color: var(--muted); border-top: 1px solid #E2E8F0; padding-top: 2mm; text-align: center; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="band"></div>
+  <h1>Ebukamgor MedTech Ltd</h1>
+  <p class="sub">Corporate Website &amp; Enquiry System — Technical Documentation</p>
+  <table>
+    <tr><td>Document title</td><td>Ebukamgor MedTech Ltd Website — Technical Documentation</td></tr>
+    <tr><td>Version</td><td>1.0</td></tr>
+    <tr><td>Date</td><td>December 2026</td></tr>
+    <tr><td>Prepared for</td><td>Ebukamgor MedTech Ltd — client delivery</td></tr>
+    <tr><td>Prepared by</td><td>Development team</td></tr>
+    <tr><td>System</td><td>Laravel 12 (PHP 8.2+), MySQL, Blade, Vite</td></tr>
+    <tr><td>Status</td><td>Delivered — ready for go-live (see DEPLOYMENT.md)</td></tr>
+  </table>
+  <div class="band" style="margin-top: 18mm;"></div>
+  <p style="color: var(--muted); font-size: 9pt;">Confidential — for Ebukamgor MedTech Ltd and authorised partners only.</p>
+</div>
+
+<div class="toc">
+  <h2>Table of contents</h2>
+  <ul>
+    <li><span>1. Introduction and scope</span><span>3</span></li>
+    <li><span>2. System architecture</span><span>4</span></li>
+    <li><span>3. Functional modules</span><span>5</span></li>
+    <li><span>4. Data model</span><span>7</span></li>
+    <li><span>5. Process flows</span><span>9</span></li>
+    <li><span>6. Route reference</span><span>11</span></li>
+    <li><span>7. Administration guide</span><span>13</span></li>
+    <li><span>8. Installation and configuration</span><span>15</span></li>
+    <li><span>9. Testing and quality assurance</span><span>16</span></li>
+    <li><span>10. Deployment and operations</span><span>17</span></li>
+    <li><span>11. Project structure</span><span>18</span></li>
+    <li><span>12. Document control</span><span>19</span></li>
+  </ul>
+</div>
+
+<!-- 1. Introduction -->
+<h2>1. Introduction and scope</h2>
+<p>Ebukamgor MedTech Ltd is a healthcare and medical technology company bridging advanced healthcare
+technologies and underserved health systems in Nigeria and Africa. This document describes the
+corporate website and enquiry system built for the company: a server-rendered Laravel application
+with a lightweight, session-based administration area, an enquiry pipeline, a subscriber list, an
+insights (blog) system, a page content management system (CMS), an equipment gallery and a
+cookie-consent implementation.</p>
+<p>The system is a single Laravel 12 application (PHP 8.2+) running against MySQL in production and
+SQLite in testing. Public pages are server-rendered Blade templates styled with a custom design
+system. All structured company content is driven from a single configuration file,
+<code>config/company.php</code>, so brand and content changes are one-file edits.</p>
+<h3>1.1 Primary objectives</h3>
+<ul>
+  <li>Present the company, its solutions, products, team, partners and impact to prospective clients.</li>
+  <li>Capture health-sector enquiries through a structured, validated form and route them to the office.</li>
+  <li>Let the client edit every public page (text and images) without developer support.</li>
+  <li>Showcase medical equipment through a filterable, searchable-by-category gallery with a lightbox.</li>
+  <li>Manage blog posts and broadcast them as newsletters to opted-in subscribers.</li>
+  <li>Provide a small, secure administration area with enquiry metrics and status tracking.</li>
+</ul>
+<h3>1.2 Audience</h3>
+<p>This document is intended for the client's technical contact, the hosting provider and any
+developer taking over maintenance. End-user (visitor) guidance is not included — the public site
+requires no training.</p>
+
+<!-- 2. Architecture -->
+<h2>2. System architecture</h2>
+<p>The application is a conventional Laravel monolith. A single HTTP entry point (<code>public/index.php</code>)
+bootstraps the framework; the router (<code>routes/web.php</code>) dispatches to controllers, which use
+Eloquent models and support classes, then render Blade views. Email is sent through Laravel's
+mailer over SMTP.</p>
+<div class="fig">
+  <img src="flow-architecture.png" alt="System architecture and request lifecycle">
+  <figcaption>Figure 2.1 — System architecture and request lifecycle</figcaption>
+</div>
+<h3>2.1 Layers</h3>
+<table class="doc">
+  <tr><th>Layer</th><th>Implementation</th><th>Key files</th></tr>
+  <tr><td>Presentation</td><td>Blade templates, custom CSS (style.css, brand.css), Vite-built assets</td><td>resources/views/, public/css/, public/images/</td></tr>
+  <tr><td>Routing</td><td>Laravel router, named routes, admin auth middleware</td><td>routes/web.php, app/Http/Middleware/AdminAuth.php</td></tr>
+  <tr><td>Controllers</td><td>Page, Contact, Unsubscribe, Admin\* controllers</td><td>app/Http/Controllers/</td></tr>
+  <tr><td>Domain / CMS</td><td>Cms read layer with CmsDefaults fallback; Eloquent models</td><td>app/Support/Cms.php, CmsDefaults.php, app/Models/</td></tr>
+  <tr><td>Persistence</td><td>MySQL (production) / SQLite (tests); 7 application tables</td><td>database/migrations/</td></tr>
+  <tr><td>Messaging</td><td>Laravel Mail over SMTP; three mailables</td><td>app/Mail/, resources/views/emails/</td></tr>
+  <tr><td>Static assets</td><td>Served directly from public/</td><td>public/css/, public/images/, public/uploads/</td></tr>
+</table>
+<h3>2.2 Authentication</h3>
+<p>The administration area uses a lightweight, session-based guard rather than a full user system:
+a single <code>admins</code> table holds the administrator record. <code>AdminAuth</code> middleware checks for
+<code>admin_id</code> in the session on every <code>/admin/*</code> request and redirects unauthenticated visitors to
+<code>/login</code>. Public pages are unauthenticated.</p>
+<h3>2.3 Content model</h3>
+<p>Every public page is backed by a <code>pages</code> row and a set of <code>page_blocks</code> rows (heading, text,
+textarea, html, image). The default copy for every block is compiled into
+<code>app/Support/CmsDefaults.php</code>, so the site renders correctly before seeding and when a block is
+deleted. The <code>Cms</code> class reads from the database and falls back to defaults when a block is
+absent; clearing a block in the admin hides it on the page.</p>
+
+<!-- 3. Functional modules -->
+<h2>3. Functional modules</h2>
+<h3>3.1 Public website</h3>
+<p>Thirteen public pages (Home, About, Solutions, Products, Gallery, Impact, Team, Partners,
+Insights list and post, Contact, Privacy, Terms, Cookies) rendered from Blade templates. Navigation
+is responsive with a mobile drawer; a floating WhatsApp button reads <code>COMPANY_WHATSAPP</code> from
+<code>.env</code>.</p>
+<h3>3.2 Enquiry pipeline</h3>
+<p>The contact form (<code>/contact</code>, three sections: organisation, requirement, consent) is validated
+server-side, stored as a <code>contact_submissions</code> row with status <code>new</code>, and triggers an office
+notification email. If the visitor opts in to marketing, a <code>subscribers</code> row is created or
+reactivated and a welcome email with an unsubscribe link is sent. A honeypot field (<code>_gotcha</code>)
+silently drops bot submissions.</p>
+<h3>3.3 Administration area</h3>
+<p>Dashboard with enquiry metrics, enquiry pipeline (new / in-progress / closed with handled date),
+subscriber management, newsletter composer, insights CRUD and the page content manager. Access is
+guarded by <code>admin.auth</code>.</p>
+<h3>3.4 Page CMS</h3>
+<p>Admin → Pages &amp; Content lists all pages with block counts. Each page editor allows editing
+page details (title, meta title, meta description), editing built-in blocks, adding new blocks,
+reordering and deleting blocks, and restoring defaults. Images support two routes: upload to
+<code>public/uploads/cms/</code> or paste a full cloud/CDN URL.</p>
+<h3>3.5 Equipment gallery</h3>
+<p>Public <code>/gallery</code> page: masonry grid of equipment photographs, filterable by category, with a
+click-to-zoom lightbox (arrow keys and Escape). Admin → Gallery manages items (add, edit,
+hide/show, reorder, delete). Each item has a name, category, description and photo (upload to
+<code>public/uploads/gallery/</code> or full URL). Categories automatically become filter buttons. Page copy
+is a normal CMS page.</p>
+<h3>3.6 Insights and newsletter</h3>
+<p>Database-backed blog posts with slugs and published/draft state. Posts can be sent as a
+newsletter to all active subscribers; the broadcast reuses the subscriber list and the
+unsubscribe token.</p>
+<h3>3.7 Unsubscribe</h3>
+<p>One-click unsubscribe via a unique 64-character token per subscriber; sets <code>is_active = false</code>
+and records <code>unsubscribed_at</code>. Invalid tokens return 404.</p>
+<h3>3.8 Cookie consent</h3>
+<p>Accept all / reject non-essential / manage preferences, stored in cookies and editable from the
+Cookie Notice page (<code>/cookies</code>).</p>
+<h3>3.9 Legal pages</h3>
+<p>Privacy Notice (including health-deployment data clauses), Terms &amp; Conditions and Cookie
+Notice, all editable through the CMS.</p>
+
+<!-- 4. Data model -->
+<h2>4. Data model</h2>
+<p>Seven application tables. Framework tables (<code>users</code>, <code>sessions</code>, <code>cache</code>, <code>jobs</code>, etc.) are
+Laravel defaults and are not shown.</p>
+<div class="fig">
+  <img src="erd.png" alt="Entity relationship diagram">
+  <figcaption>Figure 4.1 — Entity relationship diagram</figcaption>
+</div>
+<h3>4.1 Table reference</h3>
+<table class="doc">
+  <tr><th>Table</th><th>Purpose</th><th>Key columns</th></tr>
+  <tr><td>admins</td><td>Administrator account (single record)</td><td>id, name, email (unique), password, remember_token</td></tr>
+  <tr><td>contact_submissions</td><td>Enquiries from the contact form</td><td>id, full_name, email, phone_number, organisation_type, enquiry_topic, project_details, status, handled_at, privacy_consent, marketing_consent, ip_address</td></tr>
+  <tr><td>subscribers</td><td>Marketing opt-ins</td><td>id, email (unique), name, token (unique), is_active, unsubscribed_at</td></tr>
+  <tr><td>blog_posts</td><td>Insights articles</td><td>id, title, slug (unique), excerpt, body, image_url, published</td></tr>
+  <tr><td>pages</td><td>CMS pages</td><td>id, slug (unique), title, meta_title, meta_description, sort_order</td></tr>
+  <tr><td>page_blocks</td><td>Editable content blocks per page</td><td>id, page_id (FK→pages, cascade), key, label, type, group, value, sort_order, is_custom</td></tr>
+  <tr><td>gallery_items</td><td>Equipment photographs</td><td>id, title, category, description, image, sort_order, is_published</td></tr>
+</table>
+<h3>4.2 Relationships</h3>
+<ul>
+  <li><strong>pages 1—N page_blocks</strong>: a page owns its blocks; deleting a page cascades to its blocks.</li>
+  <li><strong>contact_submissions ↔ subscribers</strong>: matched by email at application level only (no foreign key), because a subscriber may be created from an enquiry and both must survive independently.</li>
+  <li>Other tables are independent; integrity is enforced by the application and unique indexes.</li>
+</ul>
+<h3>4.3 Status values</h3>
+<ul>
+  <li><code>contact_submissions.status</code>: <code>new</code> → <code>in-progress</code> → <code>closed</code>, with <code>handled_at</code> set when closed.</li>
+  <li><code>page_blocks.type</code>: <code>text</code>, <code>textarea</code>, <code>html</code>, <code>image</code>.</li>
+  <li><code>gallery_items.is_published</code> and <code>blog_posts.published</code> control public visibility.</li>
+</ul>
+
+<!-- 5. Flows -->
+<h2>5. Process flows</h2>
+<h3>5.1 Visitor enquiry</h3>
+<div class="fig">
+  <img src="flow-enquiry.png" alt="Visitor enquiry flow">
+  <figcaption>Figure 5.1 — Visitor enquiry process flow</figcaption>
+</div>
+<p>Steps: the visitor opens <code>/contact</code> and completes the three-section form. A honeypot field filters bots
+(silent success, nothing stored). Valid submissions are stored with status <code>new</code>; if marketing consent
+was given, a subscriber is created or reactivated and a welcome email sent. The office receives a
+notification email (failures are logged but never block the submission). The visitor is redirected
+with a success message. The enquiry is then worked in <code>/admin/contacts</code> through the statuses above.</p>
+<h3>5.2 Administration and content publishing</h3>
+<div class="fig">
+  <img src="flow-content.png" alt="Admin content management flow">
+  <figcaption>Figure 5.2 — Administration and content publishing process flow</figcaption>
+</div>
+<p>Steps: an administrator signs in at <code>/login</code> (session established, guarded by
+<code>admin.auth</code>). From the dashboard they edit page blocks, gallery items or insight posts. Changes
+are saved to MySQL. When a visitor requests a public page, <code>PageController</code> reads through
+<code>Cms::value()</code>: an edited block is rendered as stored (a cleared block hides the text); a block
+with no database row falls back to the shipped copy in <code>CmsDefaults</code>, keeping the page intact.</p>
+
+<!-- 6. Routes -->
+<h2>6. Route reference</h2>
+<h3>6.1 Public routes</h3>
+<table class="doc">
+  <tr><th>Method</th><th>Path</th><th>Name</th><th>Controller</th></tr>
+  <tr><td>GET</td><td>/</td><td>home</td><td>PageController@home</td></tr>
+  <tr><td>GET</td><td>/about</td><td>about</td><td>PageController@about</td></tr>
+  <tr><td>GET</td><td>/solutions</td><td>solutions</td><td>PageController@solutions</td></tr>
+  <tr><td>GET</td><td>/products</td><td>products</td><td>PageController@products</td></tr>
+  <tr><td>GET</td><td>/impact</td><td>impact</td><td>PageController@impact</td></tr>
+  <tr><td>GET</td><td>/team</td><td>team</td><td>PageController@team</td></tr>
+  <tr><td>GET</td><td>/partners</td><td>partners</td><td>PageController@partners</td></tr>
+  <tr><td>GET</td><td>/gallery</td><td>gallery</td><td>PageController@gallery</td></tr>
+  <tr><td>GET</td><td>/blog</td><td>blog</td><td>PageController@blog</td></tr>
+  <tr><td>GET</td><td>/blog/{slug}</td><td>blog.show</td><td>PageController@blogShow</td></tr>
+  <tr><td>GET</td><td>/contact</td><td>contact</td><td>PageController@contact</td></tr>
+  <tr><td>GET</td><td>/privacy</td><td>privacy</td><td>PageController@privacy</td></tr>
+  <tr><td>GET</td><td>/terms</td><td>terms</td><td>PageController@terms</td></tr>
+  <tr><td>GET</td><td>/cookies</td><td>cookies</td><td>PageController@cookies</td></tr>
+  <tr><td>POST</td><td>/contact</td><td>contact.submit</td><td>ContactController@submit</td></tr>
+  <tr><td>GET</td><td>/unsubscribe/{token}</td><td>unsubscribe.show</td><td>UnsubscribeController@show</td></tr>
+  <tr><td>POST</td><td>/unsubscribe/{token}</td><td>unsubscribe.confirm</td><td>UnsubscribeController@confirm</td></tr>
+</table>
+<h3>6.2 Administration routes (all under /admin, guarded by admin.auth except login)</h3>
+<table class="doc">
+  <tr><th>Group</th><th>Path</th><th>Actions</th></tr>
+  <tr><td>Auth</td><td>/login, /admin/logout</td><td>Show login, authenticate, log out</td></tr>
+  <tr><td>Dashboard</td><td>/admin</td><td>Metrics and recent enquiries</td></tr>
+  <tr><td>Contacts</td><td>/admin/contacts, /admin/contacts/{id}</td><td>List, view, set status, delete</td></tr>
+  <tr><td>Subscribers</td><td>/admin/subscribers</td><td>List, toggle active, delete</td></tr>
+  <tr><td>Newsletter</td><td>/admin/newsletter</td><td>Compose and send broadcast</td></tr>
+  <tr><td>Pages &amp; Content</td><td>/admin/pages, /admin/pages/{page}/edit</td><td>Edit details, blocks, reorder, restore defaults</td></tr>
+  <tr><td>Gallery</td><td>/admin/gallery</td><td>List, create, edit, toggle, reorder, delete</td></tr>
+  <tr><td>Insights</td><td>/admin/posts</td><td>CRUD and send as newsletter</td></tr>
+</table>
+
+<!-- 7. Admin guide -->
+<h2>7. Administration guide</h2>
+<h3>7.1 Sign in</h3>
+<p>URL <code>/admin</code> (or <code>/login</code>). Default credentials are documented in README.md; change the password after first login using the tinker command given there.</p>
+<h3>7.2 Editing page content</h3>
+<ol>
+  <li>Open Admin → Pages &amp; Content and choose a page.</li>
+  <li>Edit page details (name, browser tab title, meta description) and save.</li>
+  <li>Edit a block's label, type, group or value and save; clearing a built-in block hides it on the page.</li>
+  <li>Add a new block (appears in "Additional content" at the bottom of the page), reorder with arrows, or delete.</li>
+  <li>Use Restore defaults to bring back original copy for built-in blocks.</li>
+  <li>For images: upload a file (stored under <code>public/uploads/cms/</code>) or paste a full cloud/CDN URL.</li>
+</ol>
+<h3>7.3 Managing the gallery</h3>
+<ol>
+  <li>Open Admin → Gallery. The table lists all items with a thumbnail, category, status and order.</li>
+  <li>Add an item: name, category, description, photo (upload or full URL). Categories become filter buttons on the public page.</li>
+  <li>Hide/show, reorder (arrows) or delete from the table; edit opens the full form.</li>
+</ol>
+<h3>7.4 Working enquiries</h3>
+<p>Open Admin → Contacts. Filter by status, open an enquiry to view all fields, set status to in-progress or closed (sets handled_at), or delete. The dashboard shows counts by status and recent enquiries.</p>
+<h3>7.5 Subscribers and newsletter</h3>
+<p>Admin → Subscribers lists opt-ins with active state; toggle or delete. Admin → Newsletter composes a subject and body and sends to all active subscribers. An insight post can also be sent as a newsletter from the posts screen.</p>
+<h3>7.6 Insights</h3>
+<p>Admin → Insights: create/edit posts with title, slug, excerpt, body and image (upload or URL), set published/draft, delete. Published posts appear on <code>/blog</code> and <code>/blog/{slug}</code>.</p>
+
+<!-- 8. Installation -->
+<h2>8. Installation and configuration</h2>
+<h3>8.1 Requirements</h3>
+<ul>
+  <li>PHP 8.2+ with pdo_mysql (or pdo_sqlite), mbstring, openssl, curl, fileinfo</li>
+  <li>Composer, Node.js and npm</li>
+  <li>MySQL (production) or SQLite (tests)</li>
+</ul>
+<h3>8.2 Setup</h3>
+<pre><code>composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve</code></pre>
+<p>Then open <code>http://127.0.0.1:8000</code>. Admin login at <code>/login</code>.</p>
+<h3>8.3 Environment variables</h3>
+<table class="doc">
+  <tr><th>Variable</th><th>Purpose</th></tr>
+  <tr><td>APP_NAME, APP_URL</td><td>Application name and base URL</td></tr>
+  <tr><td>DB_*</td><td>Database connection (MySQL in production)</td></tr>
+  <tr><td>MAIL_*</td><td>SMTP for enquiry, welcome and newsletter emails</td></tr>
+  <tr><td>COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_WHATSAPP</td><td>Company identity and floating WhatsApp button</td></tr>
+  <tr><td>COMPANY_LINKEDIN, COMPANY_X, COMPANY_FACEBOOK, COMPANY_INSTAGRAM</td><td>Social links (optional)</td></tr>
+</table>
+<h3>8.4 Company content</h3>
+<p>All structured content (focus areas, products, service lines, values, team, target markets, form
+options) lives in <code>config/company.php</code>. Edit that file first — views read from it. Uploaded files
+under <code>public/uploads/</code> must be writable by PHP and preserved between releases.</p>
+
+<!-- 9. Testing -->
+<h2>9. Testing and quality assurance</h2>
+<p>Run with <code>php artisan test</code>. The suite runs against in-memory SQLite with the array mailer, so no
+external services are needed. Coverage includes public page rendering, published/draft visibility,
+the enquiry form (validation, storage, honeypot, consent → subscriber), the admin guard and login,
+the enquiry pipeline, unsubscribe, the initials helper, the CMS and the gallery. At delivery the
+suite reports <strong>119 tests, 402 assertions, all passing</strong>. Code style is checked with
+<code>./vendor/bin/pint --test</code>.</p>
+
+<!-- 10. Deployment -->
+<h2>10. Deployment and operations</h2>
+<p>See <code>DEPLOYMENT.md</code> for the full go-live checklist. Summary:</p>
+<ul>
+  <li>Set <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, configure MySQL and SMTP.</li>
+  <li>Run <code>php artisan migrate --force</code> and <code>php artisan db:seed --class=CmsSeeder</code> (and GallerySeeder for starting photos).</li>
+  <li>Ensure <code>public/uploads/</code> is writable and preserved between releases.</li>
+  <li>Point the web server document root at <code>public/</code>.</li>
+  <li>Change the default admin password after first login.</li>
+  <li>Cache config/routes/views for performance: <code>php artisan config:cache route:cache view:cache</code>.</li>
+</ul>
+<div class="callout warn"><strong>Backups:</strong> back up the database and the <code>public/uploads/</code> directory on a schedule; uploads are deliberately excluded from version control.</div>
+
+<!-- 11. Structure -->
+<h2>11. Project structure</h2>
+<table class="doc">
+  <tr><th>Path</th><th>Purpose</th></tr>
+  <tr><td>app/Http/Controllers/</td><td>Page, enquiry, unsubscribe and admin controllers</td></tr>
+  <tr><td>app/Models/</td><td>Eloquent models (Admin, BlogPost, ContactSubmission, GalleryItem, Page, PageBlock, Subscriber, User)</td></tr>
+  <tr><td>app/Support/</td><td>Cms, CmsDefaults, Initials, Media, helpers</td></tr>
+  <tr><td>app/Mail/</td><td>ContactInquiryMail, WelcomeSubscriberMail, NewsletterMail</td></tr>
+  <tr><td>config/company.php</td><td>Brand identity and structured content (single source of truth)</td></tr>
+  <tr><td>database/migrations/</td><td>Schema for all application tables</td></tr>
+  <tr><td>database/seeders/</td><td>CmsSeeder, GallerySeeder, DatabaseSeeder</td></tr>
+  <tr><td>resources/views/</td><td>Blade templates (layouts, pages, admin, emails, partials)</td></tr>
+  <tr><td>routes/web.php</td><td>All public, enquiry, unsubscribe and admin routes</td></tr>
+  <tr><td>public/css/</td><td>style.css, responsive.css, brand.css</td></tr>
+  <tr><td>public/images/</td><td>Logo, favicon, local photography (site/, site/equipment/, site/team/)</td></tr>
+  <tr><td>public/uploads/</td><td>Admin image uploads (cms/, posts/, gallery/) — writable, not version controlled</td></tr>
+  <tr><td>tests/</td><td>Feature and unit tests</td></tr>
+  <tr><td>docs/</td><td>ERD, flow charts and this documentation (PDF)</td></tr>
+</table>
+
+<!-- 12. Document control -->
+<h2>12. Document control</h2>
+<table class="doc">
+  <tr><th>Version</th><th>Date</th><th>Author</th><th>Changes</th></tr>
+  <tr><td>1.0</td><td>December 2026</td><td>Development team</td><td>Initial release: architecture, data model, flows, routes, admin guide, installation, testing, deployment.</td></tr>
+</table>
+<p style="color: var(--muted); font-size: 9pt; margin-top: 6mm;">End of document.</p>
+
+</body>
+</html>

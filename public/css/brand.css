@@ -1,0 +1,1255 @@
+/*=========================================
+        EBUKAMGOR MEDTECH — BRAND LAYER
+        Loaded after style.css / responsive.css
+=========================================*/
+
+/*=========================================
+        BRAND LOCKUP
+=========================================*/
+
+.brand-lockup{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+}
+
+.brand-lockup-mark{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    flex:0 0 auto;
+
+}
+
+.brand-lockup-mark img{
+
+    height:52px;
+
+    width:auto;
+
+    display:block;
+
+}
+
+.logo .brand-lockup-mark img{
+
+    height:46px;
+
+}
+
+/* Sticky header: the shorter bar keeps the same lockup at a slightly
+   smaller size (needs the extra specificity to outrank style.css). */
+
+#header.sticky .logo .brand-lockup-mark img{
+
+    height:44px;
+
+}
+
+/* The header lockup is wider than the old placeholder mark, so trim the
+   navigation gap to keep logo, menu and CTA on one line. */
+
+.logo{
+
+    flex:0 0 auto;
+
+}
+
+.logo .brand-lockup-text strong{
+
+    font-size:18px;
+
+}
+
+.logo .brand-lockup-text em{
+
+    font-size:9px;
+
+    letter-spacing:2.8px;
+
+}
+
+.menu{
+
+    gap:28px;
+
+}
+
+/*=========================================
+        WIDE NAVIGATION — LAPTOP FIT
+=========================================*/
+
+/* From 1200px up the bar shows all ten links (including Gallery) plus the CTA,
+   and that set is wider than a laptop container. Every part of the bar therefore
+   scales with the viewport between the two sizes (a 1200px viewport and ~1470px,
+   where the container stops growing), so the wordmark, menu and button keep real
+   space between them instead of colliding. The boundary value is shared with the
+   drawer breakpoint in responsive.css so no viewport width falls between the
+   two. */
+
+/* Every rule is scoped to the public header: brand.css is also loaded in the
+   admin area, which has its own <nav> and must not inherit the bar's sizing. */
+
+@media (min-width:1199.98px){
+
+    #header nav{
+
+        gap:clamp(12px, calc(2vw - 5px), 26px);
+
+        padding:0 clamp(20px, calc(2.6vw - 8px), 30px);
+
+        flex-wrap:nowrap;
+
+    }
+
+    #header .menu{
+
+        flex:0 1 auto;
+
+        min-width:0;
+
+        gap:clamp(10px, calc(3.2vw - 26px), 20px);
+
+    }
+
+    /* Labels and the CTA never wrap or squash: a two-line button and a
+       clipped wordmark are what broke the bar on laptops. */
+
+    #header .menu a{
+
+        font-size:clamp(13.5px, calc(0.9vw + 2px), 15.5px);
+
+        white-space:nowrap;
+
+    }
+
+    #header .logo .brand-lockup-mark img{
+
+        height:clamp(36px, calc(2.3vw + 2px), 43px);
+
+    }
+
+    #header .logo .brand-lockup-text strong{
+
+        font-size:clamp(14px, calc(0.95vw + 1.5px), 17px);
+
+    }
+
+    #header .logo .brand-lockup-text em{
+
+        font-size:clamp(8px, calc(0.374vw + 3.5px), 9px);
+
+        letter-spacing:clamp(2px, calc(0.6vw - 0.2px), 2.8px);
+
+    }
+
+    #header.sticky .logo .brand-lockup-mark img{
+
+        height:clamp(36px, 3vw, 44px);
+
+    }
+
+    #header .header-buttons{
+
+        flex:0 0 auto;
+
+    }
+
+    #header .quote{
+
+        flex:0 0 auto;
+
+        white-space:nowrap;
+
+        font-size:clamp(13px, calc(0.63vw + 5px), 15px);
+
+        padding:clamp(11px, calc(1.6vw - 7px), 16px) clamp(16px, calc(2.4vw - 7px), 27px);
+
+    }
+
+}
+
+.footer-logo .brand-lockup-mark img{
+
+    height:44px;
+
+}
+
+.mobile-menu-head .brand-lockup-mark img{
+
+    height:42px;
+
+}
+
+.loader-content .brand-lockup{
+
+    flex-direction:column;
+
+    gap:18px;
+
+    justify-content:center;
+
+}
+
+.loader-content .brand-lockup-mark img{
+
+    height:72px;
+
+    animation:logoFloat 2s ease-in-out infinite;
+
+}
+
+/* The logo is drawn for light backgrounds, so it sits on a white chip when
+   the lockup is used on the dark footer and admin sidebar. */
+
+.brand-lockup--light .brand-lockup-mark{
+
+    background:#ffffff;
+
+    border-radius:14px;
+
+    padding:6px 9px;
+
+}
+
+.brand-lockup--light .brand-lockup-mark img{
+
+    height:36px;
+
+}
+
+.brand-lockup-text{
+
+    display:flex;
+
+    flex-direction:column;
+
+    line-height:1.15;
+
+    text-align:left;
+
+}
+
+.brand-lockup-text strong{
+
+    font-size:21px;
+
+    font-weight:800;
+
+    letter-spacing:.4px;
+
+    color:#00204D;
+
+    text-transform:uppercase;
+
+}
+
+.brand-lockup-text em{
+
+    font-style:normal;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:3.4px;
+
+    color:#0A6E4B;
+
+    text-transform:uppercase;
+
+}
+
+.brand-lockup--light .brand-lockup-text strong{
+
+    color:#ffffff;
+
+}
+
+.brand-lockup--light .brand-lockup-text em{
+
+    color:#6EE7A8;
+
+}
+
+/*=========================================
+        TOP BAR / MOBILE EXTRAS
+=========================================*/
+
+.topbar-tagline{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#5EEAD4;
+
+    font-weight:600;
+
+    letter-spacing:.4px;
+
+    font-size:13px;
+
+}
+
+.mobile-menu-contact{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    padding:25px;
+
+}
+
+.mobile-menu-contact a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#062A3A;
+
+}
+
+.mobile-menu-contact a i{
+
+    color:#14B8A6;
+
+}
+
+/*=========================================
+        LOADER
+=========================================*/
+
+.loader-content p{
+
+    color:#64748B;
+
+    font-size:12px;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:30px;
+
+}
+
+.loader-content h2{
+
+    font-size:20px;
+
+    letter-spacing:1px;
+
+}
+
+/*=========================================
+        MONOGRAM AVATARS (team)
+=========================================*/
+
+.team-image .team-monogram{
+
+    height:220px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(135deg,#0B4F6C 0%,#0E7C86 55%,#14B8A6 100%);
+
+    color:#ffffff;
+
+    font-size:58px;
+
+    font-weight:800;
+
+    letter-spacing:3px;
+
+    transition:.5s ease;
+
+}
+
+.team-card:hover .team-monogram{
+
+    transform:scale(1.06);
+
+}
+
+.leader-monogram{
+
+    width:100%;
+
+    aspect-ratio:1 / 1;
+
+    border-radius:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(135deg,#0B4F6C 0%,#0E7C86 55%,#14B8A6 100%);
+
+    color:#ffffff;
+
+    font-size:130px;
+
+    font-weight:800;
+
+    letter-spacing:6px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+}
+
+/*=========================================
+        SOLUTION CARDS
+=========================================*/
+
+.service-card .solution-outcome{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:flex-start;
+
+    margin-top:20px;
+
+    padding-top:18px;
+
+    border-top:1px solid #E2E8F0;
+
+    font-size:14px;
+
+    color:#64748B;
+
+    line-height:1.7;
+
+}
+
+.service-card .solution-outcome i{
+
+    color:#14B8A6;
+
+    margin-top:4px;
+
+    font-size:15px;
+
+}
+
+.product-tag{
+
+    display:inline-block;
+
+    background:rgba(20,184,166,.12);
+
+    color:#0E7C86;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:1.6px;
+
+    text-transform:uppercase;
+
+    padding:7px 15px;
+
+    border-radius:100px;
+
+    margin-bottom:18px;
+
+}
+
+.tag-callout{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    background:#EFFAF8;
+
+    border-left:5px solid #14B8A6;
+
+    border-radius:14px;
+
+    padding:20px 24px;
+
+    margin:30px 0;
+
+    color:#334155;
+
+    line-height:1.7;
+
+}
+
+.tag-callout i{
+
+    color:#14B8A6;
+
+    font-size:22px;
+
+}
+
+.feature-list{
+
+    display:grid;
+
+    gap:14px;
+
+    margin:0;
+
+}
+
+.feature-list li{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:flex-start;
+
+    color:#475569;
+
+    line-height:1.7;
+
+}
+
+.feature-list li i{
+
+    color:#14B8A6;
+
+    margin-top:5px;
+
+}
+
+.availability-note{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#0B4F6C;
+
+    background:#EFFAF8;
+
+    border-radius:100px;
+
+    padding:10px 20px;
+
+    margin-bottom:25px;
+
+}
+
+/*=========================================
+        ENQUIRY FORM EXTRAS
+=========================================*/
+
+.form-hint{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#94A3B8;
+
+    margin-top:8px;
+
+    line-height:1.6;
+
+}
+
+.enquiry-aside{
+
+    display:grid;
+
+    gap:20px;
+
+}
+
+.enquiry-aside .contact-info-card{
+
+    background:#ffffff;
+
+}
+
+/*=========================================
+        SMALL UTILITY HELPERS
+=========================================*/
+
+.about-buttons{
+
+    margin-top:35px;
+
+}
+
+.services-cta{
+
+    margin-top:60px;
+
+    text-align:center;
+
+}
+
+.team+.cta{
+
+    margin-top:0;
+
+}
+
+/*=========================================
+        HEALTH IMAGERY OVERRIDES
+=========================================*/
+
+.blog-hero{
+
+    background:url("../images/site/community-health.jpg") center/cover no-repeat;
+
+}
+
+.cta{
+
+    background:url("../images/site/physician-desk.jpg") center/cover no-repeat;
+
+}
+
+#company-stats{
+
+    background:url("../images/site/digital-health.jpg") center/cover no-repeat;
+
+}
+
+#contact-hero{
+
+    background:url("../images/site/doctor-tablet.jpg") center/cover;
+
+}
+
+#about-hero{
+
+    background-image:url("../images/site/community-outreach.jpg");
+
+}
+
+#services-hero{
+
+    background-image:url("../images/site/digital-health.jpg");
+
+}
+
+#projects-hero{
+
+    background-image:url("../images/site/digital-health.jpg");
+
+}
+
+#services-cta,
+
+#project-cta{
+
+    background:url("../images/site/digital-health.jpg") center/cover no-repeat;
+
+}
+
+/*=========================================
+        OFFICE INFORMATION CARD
+=========================================*/
+
+/* Long, unbreakable values (the e-mail address in particular) must wrap so the
+   card never pushes past its grid column on small screens. */
+
+.location-card li div{
+
+    min-width:0;
+
+}
+
+.location-card p{
+
+    overflow-wrap:anywhere;
+
+}
+
+.location-card p a{
+
+    color:#00204D;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:.25s ease;
+
+}
+
+.location-card p a:hover{
+
+    color:#0A6E4B;
+
+}
+
+/*=========================================
+        FLOATING ACTIONS
+        WhatsApp button stacks above #scrollTop
+=========================================*/
+
+.whatsapp-fab{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:105px;
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    color:#ffffff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:31px;
+
+    line-height:1;
+
+    text-decoration:none;
+
+    z-index:9999;
+
+    box-shadow:0 15px 35px rgba(37,211,102,.4);
+
+    transition:.35s ease;
+
+}
+
+.whatsapp-fab i{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.whatsapp-fab::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    animation:whatsappPulse 2.4s ease-out infinite;
+
+    z-index:1;
+
+}
+
+.whatsapp-fab:hover,
+
+.whatsapp-fab:focus-visible{
+
+    background:#1FB457;
+
+    color:#ffffff;
+
+    transform:translateY(-6px);
+
+}
+
+@keyframes whatsappPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.5;
+
+    }
+
+    70%{
+
+        transform:scale(1.6);
+
+        opacity:0;
+
+    }
+
+    100%{
+
+        transform:scale(1.6);
+
+        opacity:0;
+
+    }
+
+}
+
+/* Lift both floating buttons clear of the cookie banner while it is open.
+   The WhatsApp button keeps its 75px lead over the scroll-to-top control. */
+
+body:has(#cookie-banner:not([hidden])) #scrollTop{
+
+    bottom:170px;
+
+}
+
+body:has(#cookie-banner:not([hidden])) .whatsapp-fab{
+
+    bottom:245px;
+
+}
+
+@media(max-width:768px){
+
+    .whatsapp-fab{
+
+        right:18px;
+
+        bottom:88px;
+
+        width:55px;
+
+        height:55px;
+
+        font-size:28px;
+
+    }
+
+    body:has(#cookie-banner:not([hidden])) #scrollTop{
+
+        bottom:178px;
+
+    }
+
+    body:has(#cookie-banner:not([hidden])) .whatsapp-fab{
+
+        bottom:248px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .whatsapp-fab,
+
+    .whatsapp-fab::before{
+
+        animation:none;
+
+        transition:none;
+
+    }
+
+}
+
+/*=========================================
+        CMS: CLIENT-ADDED CONTENT
+=========================================*/
+
+.cms-extra{
+    padding:90px 0;
+    background:#f8fafc;
+}
+
+.cms-extra-block{
+    max-width:860px;
+    margin:0 auto 38px;
+}
+
+.cms-extra-block:last-child{
+    margin-bottom:0;
+}
+
+.cms-extra-block h2{
+    font-size:34px;
+    line-height:1.2;
+    color:#062A3A;
+    margin-bottom:16px;
+}
+
+.cms-extra-block p{
+    font-size:16px;
+    line-height:1.85;
+    color:#475569;
+}
+
+.cms-extra-media{
+    max-width:960px;
+    margin:0 auto 38px;
+}
+
+.cms-extra-media img{
+    width:100%;
+    display:block;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(15,23,42,.12);
+}
+
+.cms-extra-media figcaption{
+    margin-top:12px;
+    text-align:center;
+    font-size:13px;
+    color:#64748b;
+    letter-spacing:.4px;
+}
+
+/*=========================================
+        EQUIPMENT GALLERY
+=========================================*/
+
+.equipment-gallery{
+    padding:92px 0;
+    background:#ffffff;
+}
+
+.gallery-filters{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:0 0 42px;
+}
+
+.gallery-filter{
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.2px;
+    color:#0B2035;
+    background:#ffffff;
+    border:1px solid #DDE5EE;
+    border-radius:999px;
+    padding:10px 20px;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.gallery-filter:hover{
+    border-color:#14B8A6;
+    color:#0E7C86;
+}
+
+.gallery-filter.is-active{
+    background:linear-gradient(135deg,#0B4F6C 0%,#0E7C86 55%,#14B8A6 100%);
+    border-color:transparent;
+    color:#ffffff;
+    box-shadow:0 10px 24px rgba(14,124,134,.22);
+}
+
+.gallery-grid{
+    columns:3;
+    column-gap:26px;
+}
+
+.gallery-card{
+    break-inside:avoid;
+    margin:0 0 26px;
+    background:#ffffff;
+    border:1px solid #E9EEF4;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 12px 34px rgba(11,32,53,.06);
+}
+
+.gallery-card[hidden]{
+    display:none;
+}
+
+.gallery-card-media{
+    position:relative;
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    background:#0B2035;
+    cursor:zoom-in;
+    line-height:0;
+}
+
+.gallery-card-media img{
+    width:100%;
+    height:auto;
+    display:block;
+    transition:transform .5s ease;
+}
+
+.gallery-card:hover .gallery-card-media img{
+    transform:scale(1.05);
+}
+
+.gallery-zoom{
+    position:absolute;
+    right:14px;
+    bottom:14px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:rgba(11,32,53,.72);
+    color:#ffffff;
+    font-size:13px;
+    opacity:0;
+    transition:.3s ease;
+}
+
+.gallery-card:hover .gallery-zoom,
+.gallery-card-media:focus-visible .gallery-zoom{
+    opacity:1;
+}
+
+.gallery-card figcaption{
+    padding:20px 22px 24px;
+}
+
+.gallery-category{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#0E7C86;
+    background:#E8F7F5;
+    border-radius:999px;
+    padding:6px 12px;
+}
+
+.gallery-card h3{
+    margin:14px 0 8px;
+    font-size:19px;
+    line-height:1.3;
+    color:#0B2035;
+}
+
+.gallery-card p{
+    margin:0;
+    font-size:14.5px;
+    line-height:1.7;
+    color:#5A6B7B;
+}
+
+.gallery-note{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    gap:10px;
+    max-width:760px;
+    margin:38px auto 0;
+    text-align:center;
+    font-size:13.5px;
+    line-height:1.7;
+    color:#7A8798;
+}
+
+.gallery-note i{
+    color:#14B8A6;
+    margin-top:3px;
+}
+
+.gallery-empty{
+    text-align:center;
+    padding:64px 24px;
+    border:1px dashed #D7DEE7;
+    border-radius:22px;
+    color:#5A6B7B;
+}
+
+.gallery-empty i{
+    font-size:38px;
+    color:#14B8A6;
+}
+
+.gallery-empty h3{
+    margin:18px 0 10px;
+    color:#0B2035;
+}
+
+.gallery-empty a{
+    color:#0E7C86;
+    font-weight:600;
+}
+
+.gallery-lightbox{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:72px 20px;
+    background:rgba(6,20,32,.94);
+}
+
+.gallery-lightbox[hidden]{
+    display:none;
+}
+
+.gallery-lightbox-figure{
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    max-width:min(1100px,92vw);
+    max-height:calc(100vh - 144px);
+}
+
+.gallery-lightbox-figure img{
+    max-width:100%;
+    max-height:calc(100vh - 230px);
+    object-fit:contain;
+    border-radius:14px;
+    background:#0B2035;
+}
+
+.gallery-lightbox-figure figcaption{
+    text-align:center;
+    color:#ffffff;
+}
+
+.gallery-lightbox-figure span{
+    display:block;
+    margin-bottom:6px;
+    font-size:11px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:#6EE7A8;
+}
+
+.gallery-lightbox-figure h3{
+    color:#ffffff;
+    font-size:20px;
+}
+
+.gallery-lightbox-close,
+.gallery-lightbox-nav{
+    position:absolute;
+    display:grid;
+    place-items:center;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    color:#ffffff;
+    font-size:16px;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.gallery-lightbox-close:hover,
+.gallery-lightbox-nav:hover{
+    background:#14B8A6;
+}
+
+.gallery-lightbox-close{
+    top:22px;
+    right:22px;
+}
+
+.gallery-lightbox-prev{
+    left:22px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.gallery-lightbox-next{
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+body.gallery-open{
+    overflow:hidden;
+}
+
+@media (max-width:1100px){
+
+    .gallery-grid{
+        columns:2;
+    }
+}
+
+@media (max-width:640px){
+
+    .equipment-gallery{
+        padding:64px 0;
+    }
+
+    .gallery-grid{
+        columns:1;
+    }
+
+    .gallery-lightbox{
+        padding:70px 12px;
+    }
+
+    .gallery-lightbox-prev{
+        left:10px;
+    }
+
+    .gallery-lightbox-next{
+        right:10px;
+    }
+
+    .gallery-lightbox-close,
+    .gallery-lightbox-nav{
+        width:40px;
+        height:40px;
+    }
+}
+
+/* The complete official lockup (mark, wordmark and tagline) for roomy places
+   such as the admin login card. */
+
+.brand-lockup--full{
+    justify-content:center;
+}
+
+.brand-lockup--full img{
+    height:104px;
+    width:auto;
+    display:block;
+}
